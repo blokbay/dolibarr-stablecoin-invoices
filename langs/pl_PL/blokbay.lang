@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Polish, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Faktury dla klientów płatne w USDC lub USDT przez link płatności Blokbay
-BlokbayDescription = Faktury dla klientów płatne w USDC lub USDT przez link płatności Blokbay
+Module530877Desc = Faktury dla klientów w USDC lub USDT i płatności kryptowalutami na stronie płatności online, z Blokbay
+BlokbayDescription = Faktury dla klientów w USDC lub USDT i płatności kryptowalutami na stronie płatności online, z Blokbay
 BlokbayDescriptionLong = Dodaje przycisk "Pay with Blokbay" do zatwierdzonych faktur dla klientów. Przycisk tworzy fakturę Blokbay z tymi samymi pozycjami, podatkami i sumą, a link płatności pojawia się na karcie faktury, w PDF i w e-mailu z fakturą. Gdy klient zapłaci, podpisany webhook rejestruje płatność na wybranym rachunku bankowym, a faktura zostaje oznaczona jako zapłacona.
 BlokbaySetup = Ustawienia Blokbay
 BlokbaySetupIntro = Utwórz klucz API i sekret webhooka w panelu Blokbay, wklej je tutaj, a następnie wklej poniższy adres URL webhooka w panelu Blokbay.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (także w PDF i w e-mailu)
 BlokbayStatusOpen = Oczekuje na płatność
 BlokbayStatusPaid = Zapłacona
 BlokbayStatusVoid = Anulowana
+BlokbayOrderLine = Zamówienie %s
+BlokbayDoPayment = Zapłać kryptowalutą
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC lub SOL
+BlokbayPaymentPending = Twoja płatność jest potwierdzana w blockchainie. Potwierdzenie przyjdzie automatycznie: możesz zamknąć tę stronę.
+BlokbayPaymentCancelled = Płatność kryptowalutą nie została zakończona. Możesz spróbować ponownie.
+BlokbayPaymentError = Nie udało się rozpocząć płatności kryptowalutą: %s
+BlokbayEventGwPaid = Opłacono online przez Blokbay: %s
+BlokbayOnlinePayment = Płatności kryptowalutami na stronie płatności online
+BlokbayOnlinePaymentHelp = Dodaje „Zapłać kryptowalutą” do strony płatności online Dolibarr dla faktur klientów i zamówień sprzedaży (link płatności online w kartach, e-mailach i PDF). Gdy klient zapłaci, płatność zostaje automatycznie zarejestrowana na wybranym wyżej rachunku bankowym; dla zamówienia faktura jest tworzona z zamówienia i opłacana.
+BlokbayTablesUpdated = Tabele modułu Blokbay zostały zaktualizowane.

@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Russian, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Счета клиентам с оплатой в USDC или USDT по платёжной ссылке Blokbay
-BlokbayDescription = Счета клиентам с оплатой в USDC или USDT по платёжной ссылке Blokbay
+Module530877Desc = Счета клиентам в USDC или USDT и оплата криптовалютой на странице онлайн-оплаты, с Blokbay
+BlokbayDescription = Счета клиентам в USDC или USDT и оплата криптовалютой на странице онлайн-оплаты, с Blokbay
 BlokbayDescriptionLong = Добавляет кнопку "Pay with Blokbay" к утверждённым счетам клиентам. Кнопка создаёт счёт Blokbay с теми же строками, налогами и итогом, а платёжная ссылка появляется в карточке счёта, в PDF и в письме со счётом. Когда клиент оплачивает, подписанный вебхук регистрирует платёж на выбранном банковском счёте, и счёт отмечается как оплаченный.
 BlokbaySetup = Настройки Blokbay
 BlokbaySetupIntro = Создайте API-ключ и секрет вебхука в панели Blokbay, вставьте их сюда, затем вставьте URL вебхука ниже в панель Blokbay.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (также в PDF и в письме)
 BlokbayStatusOpen = Ожидает оплаты
 BlokbayStatusPaid = Оплачен
 BlokbayStatusVoid = Отменён
+BlokbayOrderLine = Заказ %s
+BlokbayDoPayment = Оплатить криптовалютой
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC или SOL
+BlokbayPaymentPending = Ваш платёж подтверждается в блокчейне. Подтверждение придёт автоматически: эту страницу можно закрыть.
+BlokbayPaymentCancelled = Оплата криптовалютой не завершена. Вы можете попробовать снова.
+BlokbayPaymentError = Не удалось начать оплату криптовалютой: %s
+BlokbayEventGwPaid = Оплачено онлайн через Blokbay: %s
+BlokbayOnlinePayment = Оплата криптовалютой на странице онлайн-оплаты
+BlokbayOnlinePaymentHelp = Добавляет «Оплатить криптовалютой» на страницу онлайн-оплаты Dolibarr для счетов клиентам и заказов (ссылка онлайн-оплаты в карточках, письмах и PDF). Когда клиент платит, платёж автоматически регистрируется на указанном выше банковском счёте; для заказа счёт создаётся из заказа и оплачивается.
+BlokbayTablesUpdated = Таблицы модуля Blokbay обновлены.

@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Vietnamese, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Hóa đơn khách hàng thanh toán bằng USDC hoặc USDT qua liên kết thanh toán Blokbay
-BlokbayDescription = Hóa đơn khách hàng thanh toán bằng USDC hoặc USDT qua liên kết thanh toán Blokbay
+Module530877Desc = Hóa đơn khách hàng bằng USDC hoặc USDT và thanh toán crypto trên trang thanh toán trực tuyến, với Blokbay
+BlokbayDescription = Hóa đơn khách hàng bằng USDC hoặc USDT và thanh toán crypto trên trang thanh toán trực tuyến, với Blokbay
 BlokbayDescriptionLong = Thêm nút "Pay with Blokbay" vào các hóa đơn khách hàng đã xác nhận. Nút này tạo một hóa đơn Blokbay với cùng các dòng, thuế và tổng tiền, và liên kết thanh toán xuất hiện trên thẻ hóa đơn, trong PDF và trong email hóa đơn. Khi khách hàng thanh toán, webhook có chữ ký ghi nhận khoản thanh toán vào tài khoản ngân hàng Quý vị chọn và hóa đơn được đánh dấu đã thanh toán.
 BlokbaySetup = Cài đặt Blokbay
 BlokbaySetupIntro = Tạo khóa API và bí mật webhook trong bảng điều khiển Blokbay, dán vào đây, rồi dán URL webhook bên dưới vào bảng điều khiển Blokbay.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (cũng có trong PDF và email)
 BlokbayStatusOpen = Đang chờ thanh toán
 BlokbayStatusPaid = Đã thanh toán
 BlokbayStatusVoid = Đã hủy
+BlokbayOrderLine = Đơn hàng %s
+BlokbayDoPayment = Thanh toán bằng crypto
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC hoặc SOL
+BlokbayPaymentPending = Khoản thanh toán của bạn đang được xác nhận trên blockchain. Xác nhận sẽ tự động đến: bạn có thể đóng trang này.
+BlokbayPaymentCancelled = Thanh toán crypto chưa hoàn tất. Bạn có thể thử lại.
+BlokbayPaymentError = Không thể bắt đầu thanh toán crypto: %s
+BlokbayEventGwPaid = Đã thanh toán trực tuyến qua Blokbay: %s
+BlokbayOnlinePayment = Thanh toán crypto trên trang thanh toán trực tuyến
+BlokbayOnlinePaymentHelp = Thêm "Thanh toán bằng crypto" vào trang thanh toán trực tuyến của Dolibarr cho hóa đơn khách hàng và đơn bán hàng (liên kết thanh toán trực tuyến trên thẻ, email và PDF). Khi khách hàng thanh toán, khoản thanh toán được ghi tự động vào tài khoản ngân hàng ở trên; với đơn hàng, hóa đơn được tạo từ đơn hàng rồi thanh toán.
+BlokbayTablesUpdated = Các bảng của mô-đun Blokbay đã được cập nhật.

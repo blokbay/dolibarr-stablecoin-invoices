@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Indonesian, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Faktur pelanggan yang dapat dibayar dengan USDC atau USDT melalui tautan pembayaran Blokbay
-BlokbayDescription = Faktur pelanggan yang dapat dibayar dengan USDC atau USDT melalui tautan pembayaran Blokbay
+Module530877Desc = Faktur pelanggan dalam USDC atau USDT dan pembayaran kripto di halaman pembayaran online, dengan Blokbay
+BlokbayDescription = Faktur pelanggan dalam USDC atau USDT dan pembayaran kripto di halaman pembayaran online, dengan Blokbay
 BlokbayDescriptionLong = Menambahkan tombol "Pay with Blokbay" pada faktur pelanggan yang sudah divalidasi. Tombol ini membuat faktur Blokbay dengan baris, pajak, dan total yang sama, dan tautan pembayaran muncul di kartu faktur, di PDF, dan di email faktur. Saat pelanggan membayar, webhook bertanda tangan mencatat pembayaran di rekening bank yang Anda pilih dan faktur ditandai lunas.
 BlokbaySetup = Pengaturan Blokbay
 BlokbaySetupIntro = Buat kunci API dan rahasia webhook di panel Blokbay Anda, tempel di sini, lalu tempel URL webhook di bawah ini ke panel Blokbay.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (juga di PDF dan email)
 BlokbayStatusOpen = Menunggu pembayaran
 BlokbayStatusPaid = Lunas
 BlokbayStatusVoid = Dibatalkan
+BlokbayOrderLine = Pesanan %s
+BlokbayDoPayment = Bayar dengan kripto
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC atau SOL
+BlokbayPaymentPending = Pembayaran Anda sedang dikonfirmasi di blockchain. Konfirmasi datang otomatis: Anda bisa menutup halaman ini.
+BlokbayPaymentCancelled = Pembayaran kripto belum selesai. Anda bisa mencoba lagi.
+BlokbayPaymentError = Pembayaran kripto tidak dapat dimulai: %s
+BlokbayEventGwPaid = Dibayar online dengan Blokbay: %s
+BlokbayOnlinePayment = Pembayaran kripto di halaman pembayaran online
+BlokbayOnlinePaymentHelp = Menambahkan "Bayar dengan kripto" ke halaman pembayaran online Dolibarr untuk faktur pelanggan dan pesanan penjualan (tautan pembayaran online di kartu, email, dan PDF). Saat pelanggan membayar, pembayaran dicatat otomatis di rekening bank di atas; untuk pesanan, faktur dibuat dari pesanan lalu dilunasi.
+BlokbayTablesUpdated = Tabel modul Blokbay telah diperbarui.

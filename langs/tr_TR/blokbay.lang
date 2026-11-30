@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Turkish, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Blokbay ödeme bağlantısıyla USDC veya USDT ile ödenebilen müşteri faturaları
-BlokbayDescription = Blokbay ödeme bağlantısıyla USDC veya USDT ile ödenebilen müşteri faturaları
+Module530877Desc = Blokbay ile USDC veya USDT müşteri faturaları ve çevrimiçi ödeme sayfasında kripto ödemeleri
+BlokbayDescription = Blokbay ile USDC veya USDT müşteri faturaları ve çevrimiçi ödeme sayfasında kripto ödemeleri
 BlokbayDescriptionLong = Onaylanmış müşteri faturalarına "Pay with Blokbay" düğmesini ekler. Düğme aynı satırlar, vergiler ve toplamla bir Blokbay faturası oluşturur; ödeme bağlantısı fatura kartında, PDF'de ve fatura e-postasında görünür. Müşteri ödediğinde imzalı webhook ödemeyi seçtiğiniz banka hesabına kaydeder ve fatura ödendi olarak sınıflandırılır.
 BlokbaySetup = Blokbay ayarları
 BlokbaySetupIntro = API anahtarını ve webhook gizli anahtarını Blokbay panelinizde oluşturun, buraya yapıştırın, ardından aşağıdaki webhook URL'sini Blokbay paneline yapıştırın.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (PDF'de ve e-postada da)
 BlokbayStatusOpen = Ödeme bekleniyor
 BlokbayStatusPaid = Ödendi
 BlokbayStatusVoid = İptal edildi
+BlokbayOrderLine = Sipariş %s
+BlokbayDoPayment = Kripto ile öde
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC veya SOL
+BlokbayPaymentPending = Ödemeniz blokzincirde onaylanıyor. Onay otomatik olarak gelir: bu sayfayı kapatabilirsiniz.
+BlokbayPaymentCancelled = Kripto ödemesi tamamlanmadı. Yeniden deneyebilirsiniz.
+BlokbayPaymentError = Kripto ödemesi başlatılamadı: %s
+BlokbayEventGwPaid = Blokbay ile çevrimiçi ödendi: %s
+BlokbayOnlinePayment = Çevrimiçi ödeme sayfasında kripto ödemeleri
+BlokbayOnlinePaymentHelp = Dolibarr çevrimiçi ödeme sayfasına müşteri faturaları ve satış siparişleri için "Kripto ile öde" ekler (kartlardaki, e-postalardaki ve PDF'deki çevrimiçi ödeme bağlantısı). Müşteri ödediğinde ödeme yukarıda seçilen banka hesabına otomatik olarak kaydedilir; siparişte fatura siparişten oluşturulur ve ödenir.
+BlokbayTablesUpdated = Blokbay modülünün tabloları güncellendi.

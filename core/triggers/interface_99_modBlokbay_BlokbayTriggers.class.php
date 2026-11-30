@@ -39,7 +39,7 @@ class InterfaceBlokbayTriggers extends DolibarrTriggers
 		parent::__construct($db);
 		$this->family = 'financial';
 		$this->description = 'Blokbay: cancels the payment link when the invoice is paid another way, cancelled, set back to draft or deleted.';
-		$this->version = '1.0.0';
+		$this->version = '1.1.0';
 		$this->picto = 'blokbay@blokbay';
 	}
 

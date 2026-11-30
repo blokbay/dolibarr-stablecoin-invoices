@@ -18,7 +18,7 @@
 /**
  * \file    core/modules/modBlokbay.class.php
  * \ingroup blokbay
- * \brief   Descriptor of the Blokbay module: customer invoices payable in USDC or USDT.
+ * \brief   Descriptor of the Blokbay module: customer invoices payable in USDC or USDT and crypto payments on the online payment page.
  */
 include_once DOL_DOCUMENT_ROOT.'/core/modules/DolibarrModules.class.php';
 
@@ -47,7 +47,7 @@ class modBlokbay extends DolibarrModules
 		$this->editor_name = 'Blokbay';
 		$this->editor_url = 'https://blokbay.com';
 		$this->editor_squarred_logo = 'blokbay.png@blokbay';
-		$this->version = '1.0.0';
+		$this->version = '1.1.0';
 		$this->url_last_version = '';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'blokbay@blokbay';
@@ -55,7 +55,7 @@ class modBlokbay extends DolibarrModules
 		$this->module_parts = array(
 			'triggers' => 1,
 			'substitutions' => 1,
-			'hooks' => array('data' => array('invoicecard', 'formmail', 'pdfgeneration'), 'entity' => '0'),
+			'hooks' => array('data' => array('invoicecard', 'ordercard', 'formmail', 'pdfgeneration', 'newpayment'), 'entity' => '0'),
 		);
 
 		$this->dirs = array();
@@ -73,6 +73,7 @@ class modBlokbay extends DolibarrModules
 			array('BLOKBAY_PAYMENT_MODE', 'chaine', 'VIR', 'Payment method code used for Blokbay payments', 0, 'current', 0),
 			array('BLOKBAY_ADD_TO_PDF', 'chaine', '1', 'Add the payment link to the invoice PDF', 0, 'current', 0),
 			array('BLOKBAY_ADD_TO_EMAIL', 'chaine', '1', 'Add the payment link to the invoice email', 0, 'current', 0),
+			array('BLOKBAY_ONLINE_PAYMENT', 'chaine', '1', 'Offer Blokbay on the online payment page of invoices and orders', 0, 'current', 0),
 		);
 
 		if (!isModEnabled('blokbay')) {
@@ -89,7 +90,7 @@ class modBlokbay extends DolibarrModules
 	}
 
 	/**
-	 * Called when the module is enabled: creates the table of the module.
+	 * Called when the module is enabled: creates the tables of the module (llx_blokbay_invoice, llx_blokbay_payment).
 	 *
 	 * @param string $options Options when enabling module ('', 'noboxes')
 	 * @return int 1 if OK, 0 if KO

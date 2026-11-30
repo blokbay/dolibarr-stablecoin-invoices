@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Chinese (simplified), translated from English)
 Module530877Name = Blokbay
-Module530877Desc = 客户发票可通过 Blokbay 付款链接以 USDC 或 USDT 支付
-BlokbayDescription = 客户发票可通过 Blokbay 付款链接以 USDC 或 USDT 支付
+Module530877Desc = 使用 Blokbay：以 USDC 或 USDT 支付的客户发票，以及在线付款页面上的加密货币付款
+BlokbayDescription = 使用 Blokbay：以 USDC 或 USDT 支付的客户发票，以及在线付款页面上的加密货币付款
 BlokbayDescriptionLong = 在已验证的客户发票上添加"Pay with Blokbay"按钮。该按钮会创建一张行项目、税额和总额都相同的 Blokbay 发票，付款链接会显示在发票卡片、PDF 和发票邮件中。客户付款后，带签名的 webhook 会把付款登记到您选择的银行账户，并将发票标记为已付。
 BlokbaySetup = Blokbay 设置
 BlokbaySetupIntro = 请在 Blokbay 面板中创建 API 密钥和 webhook 密钥，粘贴到这里，然后把下面的 webhook URL 粘贴到 Blokbay 面板中。
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = （PDF 和邮件中也有）
 BlokbayStatusOpen = 等待付款
 BlokbayStatusPaid = 已付
 BlokbayStatusVoid = 已取消
+BlokbayOrderLine = 订单 %s
+BlokbayDoPayment = 使用加密货币付款
+BlokbayDoPaymentSmall = USDT、USDC、ETH、BTC 或 SOL
+BlokbayPaymentPending = 您的付款正在区块链上确认。确认会自动完成：您可以关闭此页面。
+BlokbayPaymentCancelled = 加密货币付款未完成。您可以再试一次。
+BlokbayPaymentError = 无法发起加密货币付款：%s
+BlokbayEventGwPaid = 已通过 Blokbay 在线付款：%s
+BlokbayOnlinePayment = 在线付款页面上的加密货币付款
+BlokbayOnlinePaymentHelp = 在 Dolibarr 的在线付款页面为客户发票和销售订单添加“使用加密货币付款”（卡片、邮件和 PDF 中的在线付款链接）。客户付款后，付款会自动登记到上面选择的银行账户；对于订单，会根据订单创建发票并标记为已付。
+BlokbayTablesUpdated = Blokbay 模块的数据表已更新。

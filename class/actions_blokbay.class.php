@@ -18,13 +18,15 @@
 /**
  * \file    class/actions_blokbay.class.php
  * \ingroup blokbay
- * \brief   Hooks: buttons and link on the customer invoice card, payment link in the invoice email and PDF.
+ * \brief   Hooks: buttons and link on the customer invoice card, payment link in the invoice email and PDF, and Blokbay as an online
+ *          payment method of the public payment page (newpayment.php) for invoices and sales orders.
  */
 
 require_once __DIR__.'/../lib/blokbay.lib.php';
+require_once __DIR__.'/../lib/blokbay_gateway.lib.php';
 
 /**
- * Hooks of the Blokbay module (contexts invoicecard, formmail, pdfgeneration)
+ * Hooks of the Blokbay module (contexts invoicecard, ordercard, formmail, pdfgeneration, newpayment)
  */
 class ActionsBlokbay
 {
@@ -281,5 +283,133 @@ class ActionsBlokbay
 			unset($this->notes[(int) $inv->id]);
 		}
 		return 0;
+	}
+
+	/**
+	 * Online payment methods (getValidOnlinePaymentMethods): Blokbay is one of them once the module is set up. Dolibarr then shows the
+	 * online payment link on invoice and order cards, in the emails (__ONLINE_PAYMENT_URL__) and in the PDF when configured.
+	 *
+	 * @param array       $parameters  Hook parameters (validpaymentmethod by reference, mode)
+	 * @param object      $object      Not used
+	 * @param string      $action      Action
+	 * @param HookManager $hookmanager Hook manager
+	 * @return int
+	 */
+	public function getValidPayment($parameters, &$object, &$action, $hookmanager)
+	{
+		$method = (string) ($parameters['paymentmethod'] ?? '');
+		if (($method !== '' && $method !== 'blokbay') || !blokbay_gw_enabled()) {
+			return 0;
+		}
+		$value = !empty($parameters['mode']) ? array('label' => 'Blokbay', 'status' => 'valid') : 'valid';
+		if (isset($parameters['validpaymentmethod']) && is_array($parameters['validpaymentmethod'])) {
+			$parameters['validpaymentmethod']['blokbay'] = $value;
+		}
+		$this->results['validpaymentmethod'] = array('blokbay' => $value);
+		return 0;
+	}
+
+	/**
+	 * Is this the public payment page with a source handled by Blokbay?
+	 *
+	 * @param array $parameters Hook parameters
+	 * @return string invoice, order or ''
+	 */
+	private function paymentSource($parameters)
+	{
+		if (!in_array('newpayment', explode(':', (string) ($parameters['context'] ?? '')), true)) {
+			return '';
+		}
+		$source = GETPOST('s', 'aZ09') ? GETPOST('s', 'aZ09') : GETPOST('source', 'aZ09');
+		return in_array($source, blokbay_gw_sources(), true) ? $source : '';
+	}
+
+	/**
+	 * Button "Pay in crypto" on the public payment page (invoices and sales orders in an accepted currency).
+	 *
+	 * @param array            $parameters  Hook parameters
+	 * @param Facture|Commande $object      Invoice or order of the page
+	 * @param string           $action      Action
+	 * @param HookManager      $hookmanager Hook manager
+	 * @return int
+	 */
+	public function doAddButton($parameters, &$object, &$action, $hookmanager)
+	{
+		global $langs;
+		$source = $this->paymentSource($parameters);
+		$method = (string) ($parameters['paymentmethod'] ?? '');
+		if ($source === '' || ($method !== '' && $method !== 'blokbay') || !blokbay_gw_enabled() || !is_object($object) || empty($object->id)) {
+			return 0;
+		}
+		if (blokbay_gw_amount($source, $object)['error'] !== '') {
+			return 0;
+		}
+		$langs->load('blokbay@blokbay');
+		$out = '<div class="button buttonpayment" id="div_dopayment_blokbay"><span class="fas fa-coins"></span> ';
+		$out .= '<input class="" type="submit" id="dopayment_blokbay" name="dopayment_blokbay" value="'.dol_escape_htmltag($langs->trans('BlokbayDoPayment')).'">';
+		$out .= '<br><span class="buttonpaymentsmall">'.dol_escape_htmltag($langs->trans('BlokbayDoPaymentSmall')).'</span></div>';
+		$out .= '<script>$(document).ready(function(){$("#div_dopayment_blokbay").click(function(){$("#dopayment_blokbay").click();});'
+			.'$("#dopayment_blokbay").click(function(e){$("#div_dopayment_blokbay").css("cursor","wait");e.stopPropagation();return true;});});</script>';
+		$this->resprints = $out;
+		return 0;
+	}
+
+	/**
+	 * After "Pay in crypto": the Blokbay payment is created from the server with the amount of the invoice or the order (the amount
+	 * posted by the page is not used) and the customer goes to the Blokbay payment page.
+	 *
+	 * @param array       $parameters  Hook parameters
+	 * @param object      $object      Object of the page
+	 * @param string      $action      Action
+	 * @param HookManager $hookmanager Hook manager
+	 * @return int
+	 */
+	public function doPayment($parameters, &$object, &$action, $hookmanager)
+	{
+		global $db, $langs;
+		$source = $this->paymentSource($parameters);
+		if ($source === '' || $action !== 'dopayment' || ($parameters['paymentmethod'] ?? '') !== 'blokbay') {
+			return 0;
+		}
+		$langs->load('blokbay@blokbay');
+		$obj = blokbay_gw_load($db, $source, GETPOST('ref', 'alpha'));
+		if (!$obj) {
+			$this->errors[] = $langs->trans('ErrorBadParameters');
+			return -1;
+		}
+		$res = blokbay_gw_start($db, $source, $obj, $langs);
+		if ($res['ok'] && $res['url'] !== '') {
+			header('Location: '.$res['url']);
+			exit;
+		}
+		if ($res['ok'] && $res['paid']) {
+			$action = '';
+			return 0;
+		}
+		$action = '';
+		$this->errors[] = $langs->trans('BlokbayPaymentError', $res['error']);
+		return -1;
+	}
+
+	/**
+	 * Message on the public payment page when the customer comes back from Blokbay before the confirmation (or after leaving it).
+	 *
+	 * @param array       $parameters  Hook parameters
+	 * @param object      $object      Object of the page
+	 * @param string      $action      Action
+	 * @param HookManager $hookmanager Hook manager
+	 * @return int
+	 */
+	public function doCheckStatus($parameters, &$object, &$action, $hookmanager)
+	{
+		global $langs;
+		$st = GETPOST('blokbay_status', 'aZ09');
+		if ($this->paymentSource($parameters) === '' || !in_array($st, array('pending', 'cancel'), true) || !empty($object->paye) || !empty($object->billed)) {
+			return 0;
+		}
+		$langs->load('blokbay@blokbay');
+		$msg = $st === 'pending' ? $langs->trans('BlokbayPaymentPending') : $langs->trans('BlokbayPaymentCancelled');
+		$this->resprints = '<br><div class="'.($st === 'pending' ? 'info' : 'warning').' center" id="blokbay-return-status">'.dol_escape_htmltag($msg).'</div>';
+		return 1; // newpayment.php prints the output of doCheckStatus only for a positive answer (nothing else is replaced)
 	}
 }

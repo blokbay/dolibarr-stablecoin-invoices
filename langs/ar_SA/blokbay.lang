@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Arabic, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = فواتير عملاء قابلة للدفع بـ USDC أو USDT عبر رابط دفع Blokbay
-BlokbayDescription = فواتير عملاء قابلة للدفع بـ USDC أو USDT عبر رابط دفع Blokbay
+Module530877Desc = فواتير العملاء بـ USDC أو USDT ومدفوعات العملات المشفرة في صفحة الدفع عبر الإنترنت، مع Blokbay
+BlokbayDescription = فواتير العملاء بـ USDC أو USDT ومدفوعات العملات المشفرة في صفحة الدفع عبر الإنترنت، مع Blokbay
 BlokbayDescriptionLong = يضيف زر "Pay with Blokbay" إلى فواتير العملاء المعتمدة. ينشئ الزر فاتورة Blokbay بنفس البنود والضرائب والإجمالي، ويظهر رابط الدفع في بطاقة الفاتورة وفي ملف PDF وفي رسالة الفاتورة. عندما يدفع العميل، يسجّل الـ webhook الموقّع الدفعة في الحساب البنكي الذي تختارونه وتُصنَّف الفاتورة مدفوعة.
 BlokbaySetup = إعدادات Blokbay
 BlokbaySetupIntro = أنشئوا مفتاح API وسرّ الـ webhook في لوحة Blokbay، والصقوهما هنا، ثم الصقوا عنوان URL للـ webhook أدناه في لوحة Blokbay.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (أيضًا في ملف PDF والرسالة)
 BlokbayStatusOpen = بانتظار الدفع
 BlokbayStatusPaid = مدفوعة
 BlokbayStatusVoid = ملغاة
+BlokbayOrderLine = طلب %s
+BlokbayDoPayment = ادفع بالعملات المشفرة
+BlokbayDoPaymentSmall = USDT أو USDC أو ETH أو BTC أو SOL
+BlokbayPaymentPending = يجري تأكيد دفعتك على البلوكشين. يصل التأكيد تلقائيًا: يمكنك إغلاق هذه الصفحة.
+BlokbayPaymentCancelled = لم يكتمل الدفع بالعملات المشفرة. يمكنك المحاولة مرة أخرى.
+BlokbayPaymentError = تعذر بدء الدفع بالعملات المشفرة: %s
+BlokbayEventGwPaid = مدفوع عبر الإنترنت مع Blokbay: %s
+BlokbayOnlinePayment = مدفوعات العملات المشفرة في صفحة الدفع عبر الإنترنت
+BlokbayOnlinePaymentHelp = يضيف "ادفع بالعملات المشفرة" إلى صفحة الدفع عبر الإنترنت في Dolibarr لفواتير العملاء وأوامر البيع (رابط الدفع عبر الإنترنت في البطاقات والرسائل وملف PDF). عندما يدفع العميل تُسجَّل الدفعة تلقائيًا في الحساب البنكي المحدد أعلاه؛ وبالنسبة إلى الطلب تُنشأ الفاتورة من الطلب وتُسدَّد.
+BlokbayTablesUpdated = تم تحديث جداول وحدة Blokbay.

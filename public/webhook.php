@@ -18,8 +18,8 @@
 /**
  * \file    public/webhook.php
  * \ingroup blokbay
- * \brief   Signed Blokbay webhook (invoice.paid, invoice.voided, ...). The signature is checked, then the invoice is read again
- *          from the API and only the status read from the API changes the Dolibarr invoice.
+ * \brief   Signed Blokbay webhook (invoice.paid, invoice.voided, payment.paid, payment.expired, ...). The signature is checked, then
+ *          the invoice or the payment is read again from the API and only the status read from the API changes Dolibarr.
  */
 
 if (!defined('NOLOGIN')) {
@@ -68,8 +68,8 @@ if (!$res) {
 	http_response_code(500);
 	die('Include of main fails');
 }
-require_once DOL_DOCUMENT_ROOT.'/user/class/user.class.php';
 require_once __DIR__.'/../lib/blokbay.lib.php';
+require_once __DIR__.'/../lib/blokbay_gateway.lib.php';
 
 /**
  * Plain text answer.
@@ -106,6 +106,25 @@ if (!is_array($event) || !is_string($event['type'] ?? null)) {
 if ($event['type'] === 'ping') {
 	blokbay_answer('pong');
 }
+// Online payment page (newpayment.php): payment.paid / payment.expired of a payment started with "Pay in crypto".
+if ($event['type'] === 'payment.paid' || $event['type'] === 'payment.expired') {
+	$gpId = (string) ($event['data']['id'] ?? '');
+	if (!preg_match('/^gp_[a-z0-9]{6,40}$/', $gpId) || !blokbay_gw_table_ok($db) || !blokbay_gw_row($db, "gp_id = '".$db->escape($gpId)."' AND entity = ".((int) $conf->entity))) {
+		blokbay_answer('unknown payment');
+	}
+	$fresh = blokbay_request('GET', '/api/v1/payments/'.rawurlencode($gpId));
+	if ($fresh['status'] !== 200 || ($fresh['data']['id'] ?? '') !== $gpId) {
+		dol_syslog('Blokbay: unable to read the payment '.$gpId.' ('.$fresh['status'].' '.$fresh['error'].')', LOG_WARNING);
+		blokbay_answer('retry', 503);
+	}
+	$user = blokbay_action_user($db);
+	if (!$user) {
+		blokbay_answer('no user for the actions', 503);
+	}
+	$langs->loadLangs(array('main', 'bills', 'banks', 'blokbay@blokbay'));
+	$result = blokbay_gw_apply($db, $fresh['data'], $user, $langs);
+	blokbay_answer($result, $result === 'retry' ? 503 : 200);
+}
 if (strpos($event['type'], 'invoice.') !== 0) {
 	blokbay_answer('ignored');
 }
@@ -122,18 +141,10 @@ if ($fresh['status'] !== 200 || ($fresh['data']['id'] ?? '') !== $invId) {
 }
 
 // User for the actions: the one chosen in the settings, otherwise the first active administrator.
-$user = new User($db);
-$uid = getDolGlobalInt('BLOKBAY_USER_ACCOUNT_FOR_ACTIONS');
-if (!$uid) {
-	$r = $db->query('SELECT rowid FROM '.$db->prefix().'user WHERE admin = 1 AND statut = 1 AND entity IN (0, '.((int) $conf->entity).') ORDER BY rowid LIMIT 1');
-	if ($r && ($o = $db->fetch_object($r))) {
-		$uid = (int) $o->rowid;
-	}
-}
-if ($uid <= 0 || $user->fetch($uid) <= 0) {
+$user = blokbay_action_user($db);
+if (!$user) {
 	blokbay_answer('no user for the actions', 503);
 }
-$user->loadRights();
 $langs->loadLangs(array('main', 'bills', 'banks', 'blokbay@blokbay'));
 
 $result = blokbay_apply_invoice($db, $fresh['data'], $user, $langs);

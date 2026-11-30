@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (English, reference language)
 Module530877Name = Blokbay
-Module530877Desc = Customer invoices payable in USDC or USDT with a Blokbay payment link
-BlokbayDescription = Customer invoices payable in USDC or USDT with a Blokbay payment link
+Module530877Desc = Customer invoices in USDC or USDT and crypto payments on the online payment page, with Blokbay
+BlokbayDescription = Customer invoices in USDC or USDT and crypto payments on the online payment page, with Blokbay
 BlokbayDescriptionLong = Adds a "Pay with Blokbay" button to validated customer invoices. The button creates a Blokbay invoice with the same lines, taxes and total, and the payment link appears on the invoice card, in the PDF and in the invoice email. When the customer pays, the signed webhook registers the payment on the bank account you choose and the invoice is classified paid.
 BlokbaySetup = Blokbay settings
 BlokbaySetupIntro = Create the API key and the webhook secret in your Blokbay panel, paste them here, then paste the webhook URL below in the Blokbay panel.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (also in the PDF and the email)
 BlokbayStatusOpen = Waiting for payment
 BlokbayStatusPaid = Paid
 BlokbayStatusVoid = Cancelled
+BlokbayOrderLine = Order %s
+BlokbayDoPayment = Pay in crypto
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC or SOL
+BlokbayPaymentPending = Your payment is being confirmed on the blockchain. The confirmation arrives automatically: you can close this page.
+BlokbayPaymentCancelled = The crypto payment was not completed. You can try again.
+BlokbayPaymentError = The crypto payment could not be started: %s
+BlokbayEventGwPaid = Paid online with Blokbay: %s
+BlokbayOnlinePayment = Crypto payments on the online payment page
+BlokbayOnlinePaymentHelp = Adds "Pay in crypto" to the Dolibarr online payment page of customer invoices and sales orders (the online payment link of the cards, emails and PDF). When the customer pays, the payment is registered automatically on the bank account above; for an order, the invoice is created from the order and paid.
+BlokbayTablesUpdated = The tables of the Blokbay module were updated.

@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Spanish, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Facturas de clientes pagables en USDC o USDT con un enlace de pago de Blokbay
-BlokbayDescription = Facturas de clientes pagables en USDC o USDT con un enlace de pago de Blokbay
+Module530877Desc = Facturas de clientes en USDC o USDT y pagos en cripto en la página de pago en línea, con Blokbay
+BlokbayDescription = Facturas de clientes en USDC o USDT y pagos en cripto en la página de pago en línea, con Blokbay
 BlokbayDescriptionLong = Añade el botón "Pay with Blokbay" a las facturas de clientes validadas. El botón crea una factura de Blokbay con las mismas líneas, impuestos y total, y el enlace de pago aparece en la ficha de la factura, en el PDF y en el email de la factura. Cuando el cliente paga, el webhook firmado registra el pago en la cuenta bancaria elegida y la factura se clasifica como pagada.
 BlokbaySetup = Ajustes de Blokbay
 BlokbaySetupIntro = Cree la clave API y el secreto del webhook en su panel de Blokbay, péguelos aquí y luego pegue la URL del webhook de abajo en el panel de Blokbay.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (también en el PDF y en el email)
 BlokbayStatusOpen = Pendiente de pago
 BlokbayStatusPaid = Pagada
 BlokbayStatusVoid = Anulada
+BlokbayOrderLine = Pedido %s
+BlokbayDoPayment = Pagar en cripto
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC o SOL
+BlokbayPaymentPending = Tu pago se está confirmando en la blockchain. La confirmación llega sola: puedes cerrar esta página.
+BlokbayPaymentCancelled = El pago en cripto no se completó. Puedes intentarlo de nuevo.
+BlokbayPaymentError = No se pudo iniciar el pago en cripto: %s
+BlokbayEventGwPaid = Pagado en línea con Blokbay: %s
+BlokbayOnlinePayment = Pagos en cripto en la página de pago en línea
+BlokbayOnlinePaymentHelp = Añade "Pagar en cripto" a la página de pago en línea de Dolibarr para facturas de clientes y pedidos (el enlace de pago en línea de las fichas, los correos y el PDF). Cuando el cliente paga, el pago se registra automáticamente en la cuenta bancaria de arriba; para un pedido, la factura se crea a partir del pedido y se paga.
+BlokbayTablesUpdated = Las tablas del módulo Blokbay se han actualizado.

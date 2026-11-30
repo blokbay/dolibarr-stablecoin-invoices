@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Korean, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Blokbay 결제 링크로 USDC 또는 USDT로 결제할 수 있는 고객 송장
-BlokbayDescription = Blokbay 결제 링크로 USDC 또는 USDT로 결제할 수 있는 고객 송장
+Module530877Desc = Blokbay로 USDC 또는 USDT 고객 송장과 온라인 결제 페이지의 암호화폐 결제
+BlokbayDescription = Blokbay로 USDC 또는 USDT 고객 송장과 온라인 결제 페이지의 암호화폐 결제
 BlokbayDescriptionLong = 승인된 고객 송장에 "Pay with Blokbay" 버튼을 추가합니다. 버튼은 같은 품목, 세금, 합계로 Blokbay 송장을 만들고, 결제 링크가 송장 카드, PDF, 송장 이메일에 표시됩니다. 고객이 결제하면 서명된 웹훅이 선택한 은행 계좌에 결제를 등록하고 송장은 결제 완료로 분류됩니다.
 BlokbaySetup = Blokbay 설정
 BlokbaySetupIntro = Blokbay 패널에서 API 키와 웹훅 시크릿을 만들어 여기에 붙여 넣은 다음, 아래 웹훅 URL을 Blokbay 패널에 붙여 넣습니다.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (PDF와 이메일에도 포함)
 BlokbayStatusOpen = 결제 대기 중
 BlokbayStatusPaid = 결제 완료
 BlokbayStatusVoid = 취소됨
+BlokbayOrderLine = 주문 %s
+BlokbayDoPayment = 암호화폐로 결제
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC 또는 SOL
+BlokbayPaymentPending = 결제가 블록체인에서 확인 중입니다. 확인은 자동으로 완료되니 이 페이지를 닫으셔도 됩니다.
+BlokbayPaymentCancelled = 암호화폐 결제가 완료되지 않았습니다. 다시 시도할 수 있습니다.
+BlokbayPaymentError = 암호화폐 결제를 시작할 수 없습니다: %s
+BlokbayEventGwPaid = Blokbay로 온라인 결제됨: %s
+BlokbayOnlinePayment = 온라인 결제 페이지의 암호화폐 결제
+BlokbayOnlinePaymentHelp = Dolibarr 온라인 결제 페이지에 고객 송장과 판매 주문용 "암호화폐로 결제"를 추가합니다(카드, 이메일, PDF의 온라인 결제 링크). 고객이 결제하면 위에서 선택한 은행 계좌에 결제가 자동으로 등록되고, 주문의 경우 주문에서 송장을 만들어 결제 처리합니다.
+BlokbayTablesUpdated = Blokbay 모듈의 테이블이 업데이트되었습니다.

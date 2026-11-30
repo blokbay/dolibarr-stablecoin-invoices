@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (German, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Kundenrechnungen, zahlbar in USDC oder USDT über einen Blokbay-Zahlungslink
-BlokbayDescription = Kundenrechnungen, zahlbar in USDC oder USDT über einen Blokbay-Zahlungslink
+Module530877Desc = Kundenrechnungen in USDC oder USDT und Krypto-Zahlungen auf der Online-Zahlungsseite, mit Blokbay
+BlokbayDescription = Kundenrechnungen in USDC oder USDT und Krypto-Zahlungen auf der Online-Zahlungsseite, mit Blokbay
 BlokbayDescriptionLong = Fügt freigegebenen Kundenrechnungen die Schaltfläche "Pay with Blokbay" hinzu. Sie erstellt eine Blokbay-Rechnung mit denselben Positionen, Steuern und demselben Gesamtbetrag; der Zahlungslink erscheint auf der Rechnungskarte, im PDF und in der Rechnungs-E-Mail. Wenn der Kunde zahlt, bucht der signierte Webhook die Zahlung auf das gewählte Bankkonto und die Rechnung wird als bezahlt markiert.
 BlokbaySetup = Blokbay-Einstellungen
 BlokbaySetupIntro = Erstellen Sie den API-Schlüssel und das Webhook-Geheimnis in Ihrem Blokbay-Panel, fügen Sie sie hier ein und tragen Sie dann die Webhook-URL unten im Blokbay-Panel ein.
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (auch im PDF und in der E-Mail)
 BlokbayStatusOpen = Wartet auf Zahlung
 BlokbayStatusPaid = Bezahlt
 BlokbayStatusVoid = Storniert
+BlokbayOrderLine = Auftrag %s
+BlokbayDoPayment = Mit Krypto bezahlen
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC oder SOL
+BlokbayPaymentPending = Ihre Zahlung wird auf der Blockchain bestätigt. Die Bestätigung kommt automatisch: Sie können diese Seite schließen.
+BlokbayPaymentCancelled = Die Krypto-Zahlung wurde nicht abgeschlossen. Sie können es erneut versuchen.
+BlokbayPaymentError = Die Krypto-Zahlung konnte nicht gestartet werden: %s
+BlokbayEventGwPaid = Online mit Blokbay bezahlt: %s
+BlokbayOnlinePayment = Krypto-Zahlungen auf der Online-Zahlungsseite
+BlokbayOnlinePaymentHelp = Fügt "Mit Krypto bezahlen" zur Online-Zahlungsseite von Dolibarr für Kundenrechnungen und Kundenaufträge hinzu (der Online-Zahlungslink der Karten, E-Mails und PDFs). Wenn der Kunde zahlt, wird die Zahlung automatisch auf dem oben gewählten Bankkonto erfasst; bei einem Auftrag wird die Rechnung aus dem Auftrag erstellt und bezahlt.
+BlokbayTablesUpdated = Die Tabellen des Blokbay-Moduls wurden aktualisiert.

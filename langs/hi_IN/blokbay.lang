@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Hindi, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = ग्राहक इनवॉइस, जिन्हें Blokbay भुगतान लिंक से USDC या USDT में चुकाया जा सकता है
-BlokbayDescription = ग्राहक इनवॉइस, जिन्हें Blokbay भुगतान लिंक से USDC या USDT में चुकाया जा सकता है
+Module530877Desc = Blokbay के साथ USDC या USDT में ग्राहक इनवॉइस और ऑनलाइन भुगतान पेज पर क्रिप्टो भुगतान
+BlokbayDescription = Blokbay के साथ USDC या USDT में ग्राहक इनवॉइस और ऑनलाइन भुगतान पेज पर क्रिप्टो भुगतान
 BlokbayDescriptionLong = स्वीकृत ग्राहक इनवॉइस में "Pay with Blokbay" बटन जोड़ता है। बटन उन्हीं पंक्तियों, करों और कुल राशि के साथ एक Blokbay इनवॉइस बनाता है, और भुगतान लिंक इनवॉइस कार्ड, PDF और इनवॉइस ईमेल में दिखता है। जब ग्राहक भुगतान करता है, तो हस्ताक्षरित वेबहुक आपके चुने हुए बैंक खाते में भुगतान दर्ज करता है और इनवॉइस भुगतान किया हुआ मान लिया जाता है।
 BlokbaySetup = Blokbay सेटिंग्स
 BlokbaySetupIntro = अपने Blokbay पैनल में API कुंजी और वेबहुक सीक्रेट बनाएँ, उन्हें यहाँ चिपकाएँ, फिर नीचे दिया वेबहुक URL Blokbay पैनल में चिपकाएँ।
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = (PDF और ईमेल में भी)
 BlokbayStatusOpen = भुगतान की प्रतीक्षा
 BlokbayStatusPaid = भुगतान हो गया
 BlokbayStatusVoid = रद्द
+BlokbayOrderLine = ऑर्डर %s
+BlokbayDoPayment = क्रिप्टो में भुगतान करें
+BlokbayDoPaymentSmall = USDT, USDC, ETH, BTC या SOL
+BlokbayPaymentPending = आपके भुगतान की ब्लॉकचेन पर पुष्टि हो रही है। पुष्टि अपने आप आ जाएगी: आप यह पेज बंद कर सकते हैं।
+BlokbayPaymentCancelled = क्रिप्टो भुगतान पूरा नहीं हुआ। आप फिर से कोशिश कर सकते हैं।
+BlokbayPaymentError = क्रिप्टो भुगतान शुरू नहीं हो सका: %s
+BlokbayEventGwPaid = Blokbay से ऑनलाइन भुगतान हुआ: %s
+BlokbayOnlinePayment = ऑनलाइन भुगतान पेज पर क्रिप्टो भुगतान
+BlokbayOnlinePaymentHelp = Dolibarr के ऑनलाइन भुगतान पेज पर ग्राहक इनवॉइस और सेल्स ऑर्डर के लिए "क्रिप्टो में भुगतान करें" जोड़ता है (कार्ड, ईमेल और PDF का ऑनलाइन भुगतान लिंक)। ग्राहक के भुगतान करने पर भुगतान ऊपर चुने गए बैंक खाते में अपने आप दर्ज होता है; ऑर्डर के लिए, ऑर्डर से इनवॉइस बनकर उसका भुगतान दर्ज होता है।
+BlokbayTablesUpdated = Blokbay मॉड्यूल की टेबल अपडेट हो गईं।

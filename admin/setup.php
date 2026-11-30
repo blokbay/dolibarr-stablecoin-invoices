@@ -35,8 +35,10 @@ if (!$res) {
 	die('Include of main fails');
 }
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+require_once DOL_DOCUMENT_ROOT.'/core/lib/security2.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 require_once __DIR__.'/../lib/blokbay.lib.php';
+require_once __DIR__.'/../lib/blokbay_gateway.lib.php';
 
 $langs->loadLangs(array('admin', 'banks', 'bills', 'blokbay@blokbay'));
 
@@ -47,6 +49,21 @@ if (!$user->admin) {
 $action = GETPOST('action', 'aZ09');
 $form = new Form($db);
 $error = 0;
+
+// Online payment page: links that cannot be guessed. Dolibarr adds a key to the online payment links when PAYMENT_SECURITY_TOKEN is
+// set (normally in the settings of the Stripe or PayPal modules); without one, it is created here once.
+if (!getDolGlobalString('PAYMENT_SECURITY_TOKEN')) {
+	dolibarr_set_const($db, 'PAYMENT_SECURITY_TOKEN', getRandomPassword(true), 'chaine', 0, '', $conf->entity);
+}
+
+// Update from 1.0.0: the table of the online payments is created by enabling the module again (same as Dolibarr does).
+if (!blokbay_gw_table_ok($db)) {
+	require_once __DIR__.'/../core/modules/modBlokbay.class.php';
+	$mod = new modBlokbay($db);
+	if ($mod->init() > 0) {
+		setEventMessages($langs->trans('BlokbayTablesUpdated'), null, 'mesgs');
+	}
+}
 
 if ($action === 'save') {
 	$apiUrl = trim(GETPOST('BLOKBAY_API_URL', 'alphanohtml'));
@@ -81,6 +98,7 @@ if ($action === 'save') {
 		dolibarr_set_const($db, 'BLOKBAY_USER_ACCOUNT_FOR_ACTIONS', (string) ($uid > 0 ? $uid : $user->id), 'chaine', 0, '', $conf->entity);
 		dolibarr_set_const($db, 'BLOKBAY_ADD_TO_PDF', GETPOSTINT('BLOKBAY_ADD_TO_PDF') ? '1' : '0', 'chaine', 0, '', $conf->entity);
 		dolibarr_set_const($db, 'BLOKBAY_ADD_TO_EMAIL', GETPOSTINT('BLOKBAY_ADD_TO_EMAIL') ? '1' : '0', 'chaine', 0, '', $conf->entity);
+		dolibarr_set_const($db, 'BLOKBAY_ONLINE_PAYMENT', GETPOSTINT('BLOKBAY_ONLINE_PAYMENT') ? '1' : '0', 'chaine', 0, '', $conf->entity);
 		setEventMessages($langs->trans('SetupSaved'), null, 'mesgs');
 		header('Location: '.$_SERVER['PHP_SELF']);
 		exit;
@@ -145,6 +163,9 @@ print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayUserForActi
 print '<tr class="oddeven"><td>'.$langs->trans('BlokbayAddToPdf').'</td><td>'.$form->selectyesno('BLOKBAY_ADD_TO_PDF', getDolGlobalInt('BLOKBAY_ADD_TO_PDF', 1), 1).'</td></tr>';
 print '<tr class="oddeven"><td>'.$langs->trans('BlokbayAddToEmail').'</td><td>'.$form->selectyesno('BLOKBAY_ADD_TO_EMAIL', getDolGlobalInt('BLOKBAY_ADD_TO_EMAIL', 1), 1);
 print '<br><span class="opacitymedium small">'.$langs->trans('BlokbaySubstitutionHelp').'</span></td></tr>';
+
+print '<tr class="oddeven"><td>'.$langs->trans('BlokbayOnlinePayment').'</td><td>'.$form->selectyesno('BLOKBAY_ONLINE_PAYMENT', getDolGlobalInt('BLOKBAY_ONLINE_PAYMENT', 1), 1);
+print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayOnlinePaymentHelp').'</span></td></tr>';
 
 print '</table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Save')).'"></div>';

@@ -1,7 +1,7 @@
 # Blokbay module for Dolibarr (Japanese, translated from English)
 Module530877Name = Blokbay
-Module530877Desc = Blokbay の支払いリンクで USDC または USDT で支払える顧客請求書
-BlokbayDescription = Blokbay の支払いリンクで USDC または USDT で支払える顧客請求書
+Module530877Desc = Blokbay で、USDC または USDT で支払える顧客請求書と、オンライン支払いページでの暗号資産決済
+BlokbayDescription = Blokbay で、USDC または USDT で支払える顧客請求書と、オンライン支払いページでの暗号資産決済
 BlokbayDescriptionLong = 承認済みの顧客請求書に「Pay with Blokbay」ボタンを追加します。ボタンを押すと、同じ明細、税額、合計の Blokbay 請求書が作成され、支払いリンクが請求書カード、PDF、請求書メールに表示されます。顧客が支払うと、署名付き Webhook が選択した銀行口座に入金を登録し、請求書は支払済みになります。
 BlokbaySetup = Blokbay の設定
 BlokbaySetupIntro = Blokbay のパネルで API キーと Webhook シークレットを作成してここに貼り付け、下の Webhook URL を Blokbay のパネルに貼り付けてください。
@@ -66,3 +66,13 @@ BlokbayKeyEmailPdf = （PDF とメールにも記載）
 BlokbayStatusOpen = 支払い待ち
 BlokbayStatusPaid = 支払済み
 BlokbayStatusVoid = 取消済み
+BlokbayOrderLine = 受注 %s
+BlokbayDoPayment = 暗号資産で支払う
+BlokbayDoPaymentSmall = USDT、USDC、ETH、BTC、SOL
+BlokbayPaymentPending = お支払いはブロックチェーン上で確認中です。確認は自動で届きます。このページは閉じてかまいません。
+BlokbayPaymentCancelled = 暗号資産での支払いは完了していません。もう一度お試しください。
+BlokbayPaymentError = 暗号資産での支払いを開始できませんでした: %s
+BlokbayEventGwPaid = Blokbay でオンライン支払い済み: %s
+BlokbayOnlinePayment = オンライン支払いページでの暗号資産決済
+BlokbayOnlinePaymentHelp = Dolibarr のオンライン支払いページに、顧客請求書と受注向けの「暗号資産で支払う」を追加します（カード、メール、PDF のオンライン支払いリンク）。顧客が支払うと、上で選んだ銀行口座に支払いが自動で登録されます。受注の場合は、受注から請求書を作成して支払い済みにします。
+BlokbayTablesUpdated = Blokbay モジュールのテーブルを更新しました。
