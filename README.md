@@ -20,13 +20,14 @@ invoice is classified paid.
 ## Installation
 
 1. In Dolibarr open **Home > Setup > Modules/Applications > Deploy/install external app/module** and upload
-   `module_blokbay-1.1.0.zip` (or unzip it so that the folder `blokbay` is in `htdocs/custom`).
+   `module_blokbay-1.2.0.zip` (or unzip it so that the folder `blokbay` is in `htdocs/custom`).
 2. In **Modules/Applications** enable **Blokbay** (family "Financial modules"). Invoices and Banks are enabled with it.
-3. Open the settings of the module: paste the secret key `sk_live_...` and the webhook signing secret `whsec_...` from your Blokbay
-   panel, choose the bank account for the payments (for example a new account named "Stablecoins") and save.
-4. Copy the **Webhook URL** shown on the settings page in the webhook settings of your Blokbay panel.
+3. Open the settings of the module and click **Connect with Blokbay** (or start with just a wallet address and your email): the secret
+   key and the webhook are set up for you. Choose the bank account for the payments (for example a new account named "Stablecoins") and save.
+4. Only if you prefer: in **Advanced settings** paste the secret key `sk_live_...` and the webhook signing secret `whsec_...` from your
+   Blokbay panel and copy the **Webhook URL** in the webhook settings of your Blokbay panel.
 
-Update from 1.0.0: upload `module_blokbay-1.1.0.zip` the same way (or replace the folder `htdocs/custom/blokbay`), then open the
+Update from 1.0.0: upload `module_blokbay-1.2.0.zip` the same way (or replace the folder `htdocs/custom/blokbay`), then open the
 settings page of the module once: it creates the new table `llx_blokbay_payment` (disabling and enabling the module does the same).
 Settings and existing payment links are kept.
 

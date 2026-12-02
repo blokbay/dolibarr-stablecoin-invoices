@@ -68,6 +68,7 @@ if (!$res) {
 	http_response_code(500);
 	die('Include of main fails');
 }
+require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once __DIR__.'/../lib/blokbay.lib.php';
 require_once __DIR__.'/../lib/blokbay_gateway.lib.php';
 
@@ -103,6 +104,8 @@ $event = json_decode($raw, true);
 if (!is_array($event) || !is_string($event['type'] ?? null)) {
 	blokbay_answer('bad payload', 400);
 }
+// A correctly signed event reached this site: the status panel of the settings page shows the date.
+dolibarr_set_const($db, 'BLOKBAY_WEBHOOK_SEEN', (string) time(), 'chaine', 0, '', $conf->entity);
 if ($event['type'] === 'ping') {
 	blokbay_answer('pong');
 }

@@ -1,5 +1,17 @@
 # ChangeLog
 
+## 1.2.0 (2026-12-02)
+
+- **Connect with Blokbay** on the settings page: one click (sign in to Blokbay, confirm the wallet, come back) sets the secret key and the
+  webhook secret for you. Same keys for the customer invoices and for the online payment page. Also "start with just a wallet"
+  (wallet address and email: Blokbay creates the account, never touches an existing one), a **Status** panel (keys valid, wallet set,
+  payment notifications, last payment) and a box for who has no wallet yet. The API keys by hand moved to "Advanced settings".
+- Safe by design: administrators only, Dolibarr CSRF token on the start and on the saving of the settings, random one-time state kept in
+  the session (30 minutes), PKCE (the verifier never leaves the server), return and webhook on the same host as the site.
+- The signed webhook records the date of the last event; the "Pay in crypto" button on the online payment page lists only the coins
+  your Blokbay account can receive.
+- Texts in the 16 languages of the module.
+
 ## 1.1.0 (2026-12-01)
 
 - Crypto payments on the Dolibarr online payment page (`newpayment.php`) for customer invoices and sales orders: Blokbay is a valid

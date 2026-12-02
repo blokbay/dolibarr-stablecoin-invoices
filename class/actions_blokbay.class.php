@@ -345,9 +345,11 @@ class ActionsBlokbay
 			return 0;
 		}
 		$langs->load('blokbay@blokbay');
+		require_once __DIR__.'/../lib/blokbay_connect.lib.php';
+		$coins = json_decode(getDolGlobalString('BLOKBAY_COINS'), true);
 		$out = '<div class="button buttonpayment" id="div_dopayment_blokbay"><span class="fas fa-coins"></span> ';
 		$out .= '<input class="" type="submit" id="dopayment_blokbay" name="dopayment_blokbay" value="'.dol_escape_htmltag($langs->trans('BlokbayDoPayment')).'">';
-		$out .= '<br><span class="buttonpaymentsmall">'.dol_escape_htmltag($langs->trans('BlokbayDoPaymentSmall')).'</span></div>';
+		$out .= '<br><span class="buttonpaymentsmall">'.dol_escape_htmltag(BlokbayConnect::onlyMyCoins($langs->trans('BlokbayDoPaymentSmall'), $coins)).'</span></div>';
 		$out .= '<script>$(document).ready(function(){$("#div_dopayment_blokbay").click(function(){$("#dopayment_blokbay").click();});'
 			.'$("#dopayment_blokbay").click(function(e){$("#div_dopayment_blokbay").css("cursor","wait");e.stopPropagation();return true;});});</script>';
 		$this->resprints = $out;

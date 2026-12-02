@@ -18,7 +18,8 @@
 /**
  * \file    admin/setup.php
  * \ingroup blokbay
- * \brief   Settings of the Blokbay module: API URL, secret key, webhook secret, bank account, webhook URL to copy.
+ * \brief   Settings of the Blokbay module: "Connect with Blokbay" (one click), status panel, bank account and the API keys by hand
+ *          (Advanced settings).
  */
 
 $res = 0;
@@ -39,6 +40,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/security2.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 require_once __DIR__.'/../lib/blokbay.lib.php';
 require_once __DIR__.'/../lib/blokbay_gateway.lib.php';
+require_once __DIR__.'/../lib/blokbay_connect.lib.php';
 
 $langs->loadLangs(array('admin', 'banks', 'bills', 'blokbay@blokbay'));
 
@@ -65,7 +67,73 @@ if (!blokbay_gw_table_ok($db)) {
 	}
 }
 
-if ($action === 'save') {
+// One-click connection ("Connect with Blokbay" and "start with just a wallet"). Administrators only (checked above) and, for the start and
+// the wallet-only form, the Dolibarr CSRF token. The return from Blokbay is a GET without token: it is accepted only with the
+// one-time random state saved in the session of this administrator (deleted before the check, 30 minutes).
+$connect = new BlokbayConnect(blokbay_api_base(), (string) $langs->defaultlang);
+$sitePart = parse_url(blokbay_webhook_url());
+$siteHost = $sitePart['host'].(empty($sitePart['port']) ? '' : ':'.$sitePart['port']);
+$siteUrl = $sitePart['scheme'].'://'.$siteHost;
+$tokenOk = GETPOST('token', 'alphanohtml') !== '' && hash_equals((string) currentToken(), (string) GETPOST('token', 'alphanohtml'));
+$connectBack = function ($result) {
+	header('Location: '.$_SERVER['PHP_SELF'].'?blokbay_result='.rawurlencode($result));
+	exit;
+};
+$connectSave = function ($keys, $via) use ($db, $conf) {
+	dolibarr_set_const($db, 'BLOKBAY_SECRET_KEY', $keys['secret_key'], 'chaine', 0, '', $conf->entity);
+	dolibarr_set_const($db, 'BLOKBAY_WEBHOOK_SECRET', $keys['webhook_secret'], 'chaine', 0, '', $conf->entity);
+	dolibarr_set_const($db, 'BLOKBAY_CONNECTED', json_encode(array('email' => $keys['email'], 'via' => $via, 'time' => time())), 'chaine', 0, '', $conf->entity);
+	dolibarr_del_const($db, 'BLOKBAY_WEBHOOK_SEEN', $conf->entity);
+};
+if ($action === 'connectstart' && $tokenOk) {
+	$state = BlokbayConnect::newState() + array('user' => (int) $user->id);
+	$_SESSION['blokbay_connect'] = $state;
+	header('Location: '.$connect->connectUrl(array(
+		'site' => $siteUrl,
+		'return' => dol_buildpath('/blokbay/admin/setup.php', 3).'?blokbay_connect=return',
+		'webhook' => blokbay_webhook_url(),
+		'platform' => 'dolibarr',
+		'state' => $state['state'],
+		'verifier' => $state['verifier'],
+	)));
+	exit;
+}
+if (GETPOST('blokbay_connect', 'aZ09') === 'return' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+	$savedState = isset($_SESSION['blokbay_connect']) ? $_SESSION['blokbay_connect'] : null;
+	unset($_SESSION['blokbay_connect']);
+	if (is_array($savedState) && (int) (isset($savedState['user']) ? $savedState['user'] : 0) !== (int) $user->id) {
+		$savedState = null;
+	}
+	$check = BlokbayConnect::checkReturn($savedState, GETPOST('state', 'alphanohtml'), GETPOST('code', 'alphanohtml'), GETPOST('error', 'alphanohtml'));
+	if ($check !== 'ok') {
+		$connectBack($check);
+	}
+	$res = $connect->token(GETPOST('code', 'alphanohtml'), (string) $savedState['verifier']);
+	if (empty($res['secret_key'])) {
+		$connectBack('failed');
+	}
+	$connectSave($res, 'connect');
+	$connectBack('connected');
+}
+if ($action === 'connectexpress' && $tokenOk && $_SERVER['REQUEST_METHOD'] === 'POST') {
+	$res = $connect->express(array(
+		'site' => $siteUrl,
+		'email' => trim(GETPOST('blokbay_email', 'alphanohtml')),
+		'wallet' => trim(GETPOST('blokbay_wallet', 'alphanohtml')),
+		'platform' => 'dolibarr',
+		'webhook' => blokbay_webhook_url(),
+	));
+	if (empty($res['secret_key'])) {
+		$connectBack(isset($res['error']) ? $res['error'] : 'failed');
+	}
+	$connectSave($res, 'express');
+	$connectBack('activated');
+}
+if ($action === 'connectstart' || $action === 'connectexpress') {
+	$connectBack('state'); // no valid CSRF token: nothing is started
+}
+
+if ($action === 'save' && $tokenOk) {
 	$apiUrl = trim(GETPOST('BLOKBAY_API_URL', 'alphanohtml'));
 	$key = trim(GETPOST('BLOKBAY_SECRET_KEY', 'password'));
 	$whsec = trim(GETPOST('BLOKBAY_WEBHOOK_SECRET', 'password'));
@@ -104,7 +172,7 @@ if ($action === 'save') {
 		exit;
 	}
 }
-if ($action === 'test') {
+if ($action === 'test' && $tokenOk) {
 	$r = blokbay_request('GET', '/api/v1/invoices?external_ref='.rawurlencode('dolibarr:connection-test'));
 	if ($r['status'] === 200) {
 		setEventMessages($langs->trans('BlokbayTestOk'), null, 'mesgs');
@@ -128,25 +196,38 @@ llxHeader('', $langs->trans('BlokbaySetup'), '', '', 0, 0, '', '', '', 'mod-blok
 
 $linkback = '<a href="'.DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1">'.$langs->trans('BackToModuleList').'</a>';
 print load_fiche_titre($langs->trans('BlokbaySetup'), $linkback, 'blokbay@blokbay');
-print '<span class="opacitymedium">'.$langs->trans('BlokbaySetupIntro').'</span><br><br>';
+
+// Server switch of the connection (kept in the session: 6 hours when on, 15 minutes when off or unreachable).
+$cached = isset($_SESSION['blokbay_connect_status']) ? $_SESSION['blokbay_connect_status'] : null;
+if (is_array($cached) && isset($cached['base'], $cached['t']) && $cached['base'] === $connect->base() && (int) $cached['t'] > time() - (!empty($cached['connect']) ? 21600 : 900)) {
+	$cstatus = $cached;
+} else {
+	$cstatus = $connect->status() + array('base' => $connect->base(), 't' => time());
+	$_SESSION['blokbay_connect_status'] = $cstatus;
+}
+$startUrl = $_SERVER['PHP_SELF'].'?action=connectstart&token='.newToken();
+$sk = blokbay_secret_key();
+if ($sk !== '') {
+	$acc = $connect->account($sk);
+	if (isset($acc['_code']) && 200 === (int) $acc['_code']) {
+		dolibarr_set_const($db, 'BLOKBAY_COINS', json_encode(BlokbayConnect::coins($acc)), 'chaine', 0, '', $conf->entity);
+	}
+	print $connect->statusPanel($acc, (int) getDolGlobalString('BLOKBAY_WEBHOOK_SEEN'), $siteHost, !empty($cstatus['connect']) ? $startUrl : $connect->base().'/dashboard/gateway#keys');
+}
+$info = json_decode(getDolGlobalString('BLOKBAY_CONNECTED'), true);
+$resultCode = GETPOST('blokbay_result', 'aZ09');
+print $connect->box($sk !== '', (is_array($info) && !empty($info['email'])) ? (string) $info['email'] : '', $cstatus, $startUrl, array(
+	'action' => $_SERVER['PHP_SELF'],
+	'fields' => '<input type="hidden" name="token" value="'.dol_escape_htmltag(newToken()).'"><input type="hidden" name="action" value="connectexpress">',
+	'email' => (string) $user->email,
+), preg_match('/^[a-z_]{1,20}$/', $resultCode) ? $resultCode : '');
+list($advancedTitle, $advancedNote) = $connect->advanced();
 
 print '<form method="POST" action="'.$_SERVER['PHP_SELF'].'" autocomplete="off">';
 print '<input type="hidden" name="token" value="'.newToken().'">';
 print '<input type="hidden" name="action" value="save">';
 print '<table class="noborder centpercent">';
 print '<tr class="liste_titre"><td class="titlefieldcreate">'.$langs->trans('Parameter').'</td><td>'.$langs->trans('Value').'</td></tr>';
-
-print '<tr class="oddeven"><td class="fieldrequired">'.$langs->trans('BlokbayApiUrl').'</td><td><input type="url" class="minwidth300" name="BLOKBAY_API_URL" value="'.dol_escape_htmltag(blokbay_api_base()).'"><br><span class="opacitymedium small">'.$langs->trans('BlokbayApiUrlHelp').'</span></td></tr>';
-
-print '<tr class="oddeven"><td class="fieldrequired">'.$langs->trans('BlokbaySecretKey').'</td><td><input type="password" class="minwidth300" name="BLOKBAY_SECRET_KEY" value="" placeholder="sk_live_..." autocomplete="new-password"> '.$saved(blokbay_secret_key(), 8);
-print '<br><span class="opacitymedium small">'.$langs->trans('BlokbaySecretKeyHelp').'</span></td></tr>';
-
-print '<tr class="oddeven"><td class="fieldrequired">'.$langs->trans('BlokbayWebhookSecret').'</td><td><input type="password" class="minwidth300" name="BLOKBAY_WEBHOOK_SECRET" value="" placeholder="whsec_..." autocomplete="new-password"> '.$saved(trim(getDolGlobalString('BLOKBAY_WEBHOOK_SECRET')), 6);
-print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayWebhookSecretHelp').'</span></td></tr>';
-
-$hook = blokbay_webhook_url();
-print '<tr class="oddeven"><td>'.$langs->trans('BlokbayWebhookUrl').'</td><td><input type="text" class="minwidth500" id="blokbay-webhook-url" readonly value="'.dol_escape_htmltag($hook).'" onclick="this.select()"> '.showValueWithClipboardCPButton($hook, 0, 'none');
-print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayWebhookUrlHelp').'</span></td></tr>';
 
 print '<tr class="oddeven"><td class="fieldrequired">'.$langs->trans('BlokbayBankAccount').'</td><td>';
 print $form->select_comptes(getDolGlobalInt('BLOKBAY_BANK_ACCOUNT'), 'BLOKBAY_BANK_ACCOUNT', 0, '', 1, '', 1, 'minwidth300', 1);
@@ -166,6 +247,21 @@ print '<br><span class="opacitymedium small">'.$langs->trans('BlokbaySubstitutio
 
 print '<tr class="oddeven"><td>'.$langs->trans('BlokbayOnlinePayment').'</td><td>'.$form->selectyesno('BLOKBAY_ONLINE_PAYMENT', getDolGlobalInt('BLOKBAY_ONLINE_PAYMENT', 1), 1);
 print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayOnlinePaymentHelp').'</span></td></tr>';
+
+// Advanced settings: the API keys by hand (filled in automatically by the connection).
+print '<tr class="liste_titre" id="blokbay-advanced"><td colspan="2">'.dol_escape_htmltag($advancedTitle).'<br><span class="opacitymedium small">'.dol_escape_htmltag($advancedNote).'</span></td></tr>';
+
+print '<tr class="oddeven"><td>'.$langs->trans('BlokbayApiUrl').'</td><td><input type="url" class="minwidth300" name="BLOKBAY_API_URL" value="'.dol_escape_htmltag(blokbay_api_base()).'"><br><span class="opacitymedium small">'.$langs->trans('BlokbayApiUrlHelp').'</span></td></tr>';
+
+print '<tr class="oddeven"><td>'.$langs->trans('BlokbaySecretKey').'</td><td><input type="password" class="minwidth300" name="BLOKBAY_SECRET_KEY" value="" placeholder="sk_live_..." autocomplete="new-password"> '.$saved(blokbay_secret_key(), 8);
+print '<br><span class="opacitymedium small">'.$langs->trans('BlokbaySecretKeyHelp').'</span></td></tr>';
+
+print '<tr class="oddeven"><td>'.$langs->trans('BlokbayWebhookSecret').'</td><td><input type="password" class="minwidth300" name="BLOKBAY_WEBHOOK_SECRET" value="" placeholder="whsec_..." autocomplete="new-password"> '.$saved(trim(getDolGlobalString('BLOKBAY_WEBHOOK_SECRET')), 6);
+print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayWebhookSecretHelp').'</span></td></tr>';
+
+$hook = blokbay_webhook_url();
+print '<tr class="oddeven"><td>'.$langs->trans('BlokbayWebhookUrl').'</td><td><input type="text" class="minwidth500" id="blokbay-webhook-url" readonly value="'.dol_escape_htmltag($hook).'" onclick="this.select()"> '.showValueWithClipboardCPButton($hook, 0, 'none');
+print '<br><span class="opacitymedium small">'.$langs->trans('BlokbayWebhookUrlHelp').'</span></td></tr>';
 
 print '</table>';
 print '<div class="center"><input type="submit" class="button button-save" value="'.dol_escape_htmltag($langs->trans('Save')).'"></div>';

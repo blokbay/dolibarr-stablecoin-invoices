@@ -107,7 +107,7 @@ function blokbay_request($method, $path, $payload = null, $idempotencyKey = '')
 	$headers = array(
 		'Authorization: Bearer '.$key,
 		'Accept: application/json',
-		'User-Agent: Blokbay-Dolibarr/1.1 (Dolibarr '.(defined('DOL_VERSION') ? DOL_VERSION : '').')',
+		'User-Agent: Blokbay-Dolibarr/1.2 (Dolibarr '.(defined('DOL_VERSION') ? DOL_VERSION : '').')',
 	);
 	if ($idempotencyKey !== '') {
 		$headers[] = 'Idempotency-Key: '.substr($idempotencyKey, 0, 100);

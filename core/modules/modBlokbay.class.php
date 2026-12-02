@@ -47,7 +47,7 @@ class modBlokbay extends DolibarrModules
 		$this->editor_name = 'Blokbay';
 		$this->editor_url = 'https://blokbay.com';
 		$this->editor_squarred_logo = 'blokbay.png@blokbay';
-		$this->version = '1.1.0';
+		$this->version = '1.2.0';
 		$this->url_last_version = '';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'blokbay@blokbay';
