@@ -97,3 +97,13 @@ With several entities (Multicompany), each entity has its own settings and its w
 Changes: see `ChangeLog.md`.
 
 Keywords: Dolibarr USDC, Dolibarr crypto payments, Dolibarr payment gateway, Dolibarr online payment, crypto payment gateway, crypto invoice, stablecoin invoice, USDC invoice, USDT invoice, invoice payment link, accept crypto, B2B crypto payments, non-custodial, Web3 invoicing, blockchain invoice, accounts receivable, international payments.
+
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders on your site can also be marked as paid without any payment. Turn it off before you go back to real sales.
+
+Test mode covers the payments created with your API keys and payment links; Split payments and invoices stay real payments.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
