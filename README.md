@@ -1,5 +1,7 @@
 # Blokbay for Dolibarr: crypto invoices in USDC and USDT, and crypto payments on the online payment page
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 Dolibarr USDC and USDT invoices and a crypto payment method: accept crypto payments on your customer invoices and sales orders,
 straight to your own wallet (non-custodial). Blokbay keeps 1% of each payment; there is no monthly fee. The module adds a **Pay with Blokbay** button to validated customer invoices: it creates a
 Blokbay invoice with the same lines, taxes and total, and puts the payment link on the invoice card, in the invoice PDF and in the
